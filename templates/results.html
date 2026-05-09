@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - College Election</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">🎓 CollegeElection</a>
+        <div class="nav-links">
+            <a href="/">Vote</a>
+            <a href="/results" class="active">Results</a>
+            <a href="/blockchain">Blockchain</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2 class="card-title">Live Election Results</h2>
+            
+            <div class="grid">
+                {% for party, votes in parties.items() %}
+                <div class="result-card">
+                    <div class="result-party">{{ party }}</div>
+                    <div class="result-votes">{{ votes }} <span style="font-size: 1rem; color: var(--text-muted);">votes</span></div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <br><br>
+            <a href="/" class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--card-border);">⬅ Back to Voting</a>
+        </div>
+    </div>
+
+</body>
+</html>

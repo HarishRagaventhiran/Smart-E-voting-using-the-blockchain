@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Ledger - College Election</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">🎓 CollegeElection</a>
+        <div class="nav-links">
+            <a href="/">Vote</a>
+            <a href="/results">Results</a>
+            <a href="/blockchain" class="active">Blockchain</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2 class="card-title">Blockchain Ledger</h2>
+            
+            <div class="grid" style="gap: 1rem;">
+                {% for block in chain %}
+                <div class="block-card">
+                    <div class="block-header">
+                        <span class="block-index">Block #{{ block.index }}</span>
+                        <span class="block-time">{{ block.timestamp }}</span>
+                    </div>
+                    
+                    <div class="block-data">
+                        <span class="block-label">Register No:</span>
+                        <span class="block-value">{{ block.register_number }}</span>
+                    </div>
+                    
+                    <div class="block-data">
+                        <span class="block-label">Party/Vote:</span>
+                        <span class="block-value">{{ block.party }}</span>
+                    </div>
+
+                    <div class="hash-container">
+                        <span class="hash-label">Previous Hash</span>
+                        {{ block.previous_hash }}
+                    </div>
+
+                    <div class="hash-container" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+                        <span class="hash-label">Current Hash</span>
+                        <span style="color: var(--text-main);">{{ block.hash }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <br><br>
+            <a href="/" class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid var(--card-border);">⬅ Back to Voting</a>
+        </div>
+    </div>
+
+</body>
+</html>
